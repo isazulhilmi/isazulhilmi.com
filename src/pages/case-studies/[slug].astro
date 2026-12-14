@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LangToggle from '../../components/LangToggle.astro';
+import L from '../../components/L.astro';
+import site from '../../data/site.json';
+import { inline, paragraphs } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
+    .sort((a, b) => a.data.order - b.data.order);
+  return studies.map((s, i) => ({
+    params: { slug: s.id },
+    props: { study: s, next: studies[(i + 1) % studies.length] },
+  }));
+}
+
+const { study, next } = Astro.props;
+const d = study.data;
+
+const SECTIONS = [
+  ['context', 'Context', 'Konteks'],
+  ['assessment', 'Assessment', 'Assessment'],
+  ['findings', 'Findings', 'Temuan'],
+  ['recommendation', 'Recommendation', 'Rekomendasi'],
+  ['implementation', 'Implementation', 'Implementasi'],
+  ['outcome', 'Outcome &amp; lessons', 'Hasil &amp; pelajaran'],
+] as const;
+
+const html = (s: string) => paragraphs(s).map((p) => `<p>${p}</p>`).join('');
+const meta = (industry: string, desc: string) => [industry, desc.replace(/\.$/, ''), d.year].filter(Boolean).join(' · ');
+const sections = SECTIONS
+  .map(([key, en, id]) => ({ en, id, textEn: (d as any)[`${key}_en`] as string, textId: (d as any)[`${key}_id`] as string }))
+  .filter((s) => s.textEn || s.textId);
+const showNext = next && next.id !== study.id;
+---
+<Base title={`${d.title_en} | ${site.name}`} description={d.description_en} theme="paper" bilingual>
+  <main class="read">
+    <div class="stack in">
+      <div class="row-center ui">
+        <a class="quiet" href="/case-studies/" style="font-size: 14px">
+          <L en="← All case studies" id="← Semua studi kasus" />
+        </a>
+        <LangToggle />
+      </div>
+      <div class="stack-sm" style="gap: 4px">
+        <h1><L en={d.title_en} id={d.title_id || d.title_en} /></h1>
+        <p class="meta"><L en={meta(d.industry_en, d.description_en)} id={meta(d.industry_id, d.description_id)} /></p>
+      </div>
+      {(d.lead_en || d.lead_id) && (
+        <p><L en={inline(d.lead_en)} id={inline(d.lead_id || d.lead_en)} /></p>
+      )}
+    </div>
+
+    {sections.map((s) => (
+      <section class="section">
+        <h2><L en={s.en} id={s.id} /></h2>
+        <div data-l="en" set:html={html(s.textEn || s.textId)} />
+        <div data-l="id" set:html={html(s.textId || s.textEn)} />
+      </section>
+    ))}
+
+    {showNext && (
+      <section class="next">
+        <p class="label" style="font-size: 14px; font-weight: 500"><L en="Next" id="Berikutnya" /></p>
+        <span><a href={`/case-studies/${next.id}/`}><L en={next.data.title_en} id={next.data.title_id || next.data.title_en} /></a></span>
+        <span class="muted"><L en={next.data.description_en} id={next.data.description_id || next.data.description_en} /></span>
+      </section>
+    )}
+
+    <p class="ui small"><a class="quiet" href="/">{site.name}</a></p>
+  </main>
+</Base>

@@ -1,0 +1,96 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: case-studies
+    label: Case studies
+    type: collection
+    path: src/content/case-studies
+    format: yaml-frontmatter
+    filename: "{fields.title_en}.md"
+    view:
+      fields: [title_en, order, featured, draft]
+      primary: title_en
+    fields:
+      - { name: title_en, label: "Title (EN)", type: string, required: true }
+      - { name: title_id, label: "Judul (ID)", type: string, required: true }
+      - { name: description_en, label: "One-line description (EN)", type: string }
+      - { name: description_id, label: "Keterangan satu baris (ID)", type: string }
+      - { name: industry_en, label: "Industry (EN)", type: string }
+      - { name: industry_id, label: "Industri (ID)", type: string }
+      - { name: year, label: "Year / Tahun", type: string }
+      - { name: order, label: "Order (smaller shows first)", type: number, default: 99 }
+      - { name: featured, label: "Show on Home (max 3 shown)", type: boolean, default: false }
+      - { name: draft, label: "Draft (hide from website)", type: boolean, default: true }
+      - { name: lead_en, label: "Intro line (EN) — use *text* for italic", type: text }
+      - { name: lead_id, label: "Kalimat pembuka (ID)", type: text }
+      - { name: context_en, label: "1. Context (EN)", type: text }
+      - { name: context_id, label: "1. Konteks (ID)", type: text }
+      - { name: assessment_en, label: "2. Assessment (EN)", type: text }
+      - { name: assessment_id, label: "2. Assessment (ID)", type: text }
+      - { name: findings_en, label: "3. Findings (EN)", type: text }
+      - { name: findings_id, label: "3. Temuan (ID)", type: text }
+      - { name: recommendation_en, label: "4. Recommendation (EN)", type: text }
+      - { name: recommendation_id, label: "4. Rekomendasi (ID)", type: text }
+      - { name: implementation_en, label: "5. Implementation (EN)", type: text }
+      - { name: implementation_id, label: "5. Implementasi (ID)", type: text }
+      - { name: outcome_en, label: "6. Outcome & lessons (EN)", type: text }
+      - { name: outcome_id, label: "6. Hasil & pelajaran (ID)", type: text }
+
+  - name: updates
+    label: Lately (updates)
+    type: collection
+    path: src/content/updates
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}.md"
+    view:
+      fields: [date]
+      primary: date
+    fields:
+      - { name: date, label: Date, type: date, required: true }
+      - { name: body, label: "Update text — blank line = new paragraph, *text* = italic", type: text, required: true }
+
+  - name: building
+    label: Currently building
+    type: file
+    path: src/data/building.json
+    format: json
+    fields:
+      - name: items
+        label: Items (top to bottom)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: description, label: One-line description, type: string }
+          - { name: url, label: Link (optional), type: string }
+          - { name: external, label: "External site (shows ↗)", type: boolean }
+
+  - name: connect
+    label: Connect
+    type: file
+    path: src/data/connect.json
+    format: json
+    fields:
+      - name: items
+        label: Contacts (top to bottom)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text shown, type: string }
+          - { name: url, label: "Link (mailto:..., https://...)", type: string }
+
+  - name: site
+    label: Intro
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: description, label: "Search engine description", type: text }
+      - name: intro
+        label: "Intro paragraphs — *text* = italic"
+        type: text
+        list: true
+      - { name: cta, label: "Reading link text", type: string }

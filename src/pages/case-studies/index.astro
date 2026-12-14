@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LangToggle from '../../components/LangToggle.astro';
+import L from '../../components/L.astro';
+import connect from '../../data/connect.json';
+import site from '../../data/site.json';
+
+const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const email = connect.items.find((c) => c.url.startsWith('mailto:'));
+const wa = connect.items.find((c) => /whatsapp/i.test(c.label) && c.url);
+const tag = (industry: string, year: string) => [industry, year].filter(Boolean).join(' · ');
+---
+<Base title={`Case studies | ${site.name}`} bilingual>
+  <main class="page narrow">
+    <div class="stack in">
+      <div class="row-center">
+        <a class="quiet" href="/">← {site.name}</a>
+        <LangToggle />
+      </div>
+      <div class="stack-sm" style="gap: 4px">
+        <h1 class="title"><L en="Case studies" id="Studi kasus" /></h1>
+        <p class="muted">
+          <L en="Projects I have worked on, written up step by step. <em>Clients stay anonymous.</em>"
+             id="Proyek yang pernah saya kerjakan, ditulis langkah demi langkah. <em>Semua klien dianonimkan.</em>" />
+        </p>
+      </div>
+    </div>
+
+    <nav class="toc in d1" aria-label="Case studies">
+      {studies.map((s, i) => (
+        <a class="toc-row" href={`/case-studies/${s.id}/`}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="item">
+            <span class="t"><L en={s.data.title_en} id={s.data.title_id} /></span>
+            <span class="muted"><L en={s.data.description_en} id={s.data.description_id} /></span>
+            <span class="meta-sm"><L en={tag(s.data.industry_en, s.data.year)} id={tag(s.data.industry_id, s.data.year)} /></span>
+          </span>
+          <span class="meta"><L en={tag(s.data.industry_en, s.data.year)} id={tag(s.data.industry_id, s.data.year)} /></span>
+        </a>
+      ))}
+    </nav>
+
+    <section class="in d2" style="padding-top: 16px">
+      <p>
+        <L en="Facing something similar? Reach me at" id="Menghadapi hal serupa? Hubungi saya di" />{' '}
+        {email && <a href={email.url}>{email.label}</a>}
+        {wa && <><L en=" or on " id=" atau lewat " /><a href={wa.url} target="_blank" rel="noopener">WhatsApp</a></>}.
+      </p>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  theme?: 'dark' | 'paper';
+  bilingual?: boolean;
+}
+const { title = site.name, description = site.description, theme = 'dark', bilingual = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={theme === 'paper' ? '#f4efe4' : '#1c1c1c'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+    {bilingual && (
+      <script is:inline>
+        (function () {
+          var lang = 'en';
+          try {
+            var q = new URLSearchParams(location.search).get('lang');
+            lang = q === 'id' || q === 'en' ? q : (localStorage.getItem('lang') || 'en');
+          } catch (e) {}
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.setAttribute('lang', lang);
+        })();
+      </script>
+    )}
+  </head>
+  <body class={theme}>
+    <slot />
+    {bilingual && (
+      <script is:inline>
+        document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var lang = b.getAttribute('data-set-lang');
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.setAttribute('lang', lang);
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+          });
+        });
+      </script>
+    )}
+  </body>
+</html>

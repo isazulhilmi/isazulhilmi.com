@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { paragraphs, fullDate } from '../lib/text';
+
+const updates = (await getCollection('updates')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title={`Lately | ${site.name}`} description="Short status updates on what I am working on.">
+  <main class="page narrow">
+    <div class="stack in">
+      <a class="quiet" href="/" style="align-self: flex-start">← {site.name}</a>
+      <div class="stack-sm" style="gap: 4px">
+        <h1 class="title">Lately</h1>
+        <p class="muted">Short updates on what I am working on, <em>newest first.</em></p>
+      </div>
+    </div>
+    <div class="stack in d1" style="gap: 32px">
+      {updates.map((u) => (
+        <article class="update">
+          <p class="label small">{fullDate(u.data.date)}</p>
+          {paragraphs(u.body ?? '').map((p) => <p set:html={p} />)}
+        </article>
+      ))}
+    </div>
+  </main>
+</Base>

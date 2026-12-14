@@ -1,0 +1,7 @@
+---
+// Renders the same content in English and Indonesian; CSS shows one.
+interface Props { en: string; id: string; tag?: string; class?: string }
+const { en, id, tag = 'span', class: cls = '' } = Astro.props;
+const Tag = tag as any;
+---
+<Tag class={cls} data-l="en" set:html={en} /><Tag class={cls} data-l="id" set:html={id} />
