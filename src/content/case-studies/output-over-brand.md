@@ -6,7 +6,7 @@ description_id: "Perikanan, lele dan nila."
 industry_en: "Aquaculture"
 industry_id: "Perikanan"
 year: "[Year]"
-order: 4
+order: 5
 featured: false
 draft: false
 lead_en: ""
