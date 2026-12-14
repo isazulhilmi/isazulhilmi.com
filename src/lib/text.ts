@@ -51,3 +51,8 @@ export function blocks(src: string): string {
     })
     .join('');
 }
+
+// Case studies: oldest year first; same year falls back to the manual order number.
+const yearNum = (y: string) => { const n = parseInt(y, 10); return Number.isFinite(n) ? n : 9999; };
+export const byYear = (a: any, b: any) =>
+  yearNum(a.data.year) - yearNum(b.data.year) || a.data.order - b.data.order;

@@ -4,11 +4,11 @@ import Base from '../../layouts/Base.astro';
 import LangToggle from '../../components/LangToggle.astro';
 import L from '../../components/L.astro';
 import site from '../../data/site.json';
-import { inline, blocks } from '../../lib/text';
+import { inline, blocks, byYear } from '../../lib/text';
 
 export async function getStaticPaths() {
   const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
-    .sort((a, b) => a.data.order - b.data.order);
+    .sort(byYear);
   return studies.map((s, i) => ({
     params: { slug: s.id },
     props: { study: s, next: studies[(i + 1) % studies.length] },

@@ -4,10 +4,10 @@ import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import building from '../data/building.json';
 import connect from '../data/connect.json';
-import { inline, paragraphs, monthYear } from '../lib/text';
+import { inline, paragraphs, monthYear, byYear } from '../lib/text';
 
 const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort(byYear);
 const featured = (studies.filter((s) => s.data.featured).length ? studies.filter((s) => s.data.featured) : studies).slice(0, 3);
 
 const updates = (await getCollection('updates')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
