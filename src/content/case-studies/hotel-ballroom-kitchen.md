@@ -6,7 +6,7 @@ description_id: "Hospitality, peralatan dapur."
 industry_en: "Hospitality"
 industry_id: "Hospitality"
 year: "[Year]"
-order: 2
+order: 3
 featured: true
 draft: false
 lead_en: ""

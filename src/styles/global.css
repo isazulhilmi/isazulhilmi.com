@@ -77,6 +77,8 @@ body.paper .ui { font-family: var(--sans); }
 .read .section { display: flex; flex-direction: column; gap: 8px; }
 .read .section p + p { margin-top: 12px; }
 .read .section > div > * + * { margin-top: 12px; }
+.read ol { list-style: decimal; }
+.read ul { list-style: disc; }
 .read ol, .read ul { padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
 .read .table { overflow-x: auto; }
 .read table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14px; line-height: 1.45; }
