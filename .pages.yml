@@ -80,6 +80,10 @@ content:
         fields:
           - { name: label, label: Text shown, type: string }
           - { name: url, label: "Link (mailto:..., https://...)", type: string }
+          - name: icon
+            label: "Show as icon (leave empty to show the text)"
+            type: select
+            options: { values: ["", "whatsapp", "linkedin"] }
 
   - name: site
     label: Intro

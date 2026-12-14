@@ -2,19 +2,23 @@
   "items": [
     {
       "label": "inq@isazulhilmi.com",
-      "url": "mailto:inq@isazulhilmi.com"
+      "url": "mailto:inq@isazulhilmi.com",
+      "icon": ""
     },
     {
       "label": "isa-zulhilmi@eleventerabyte.com",
-      "url": "mailto:isa-zulhilmi@eleventerabyte.com"
+      "url": "mailto:isa-zulhilmi@eleventerabyte.com",
+      "icon": ""
     },
     {
       "label": "WhatsApp",
-      "url": "https://wa.me/6287777488892"
+      "url": "https://wa.me/6287777488892",
+      "icon": "whatsapp"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/isazulhilmi/"
+      "url": "https://www.linkedin.com/in/isazulhilmi/",
+      "icon": "linkedin"
     }
   ]
 }

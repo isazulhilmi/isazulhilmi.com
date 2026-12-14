@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
@@ -61,10 +62,17 @@ const latestParas = latest ? paragraphs(latest.body ?? '') : [];
     <section class="stack in d4">
       <h2 class="title">Connect</h2>
       <ul class="stack-sm" style="gap: 4px">
-        {connect.items.filter((c) => c.url).map((c) => (
+        {connect.items.filter((c) => c.url && !c.icon).map((c) => (
           <li><a href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel={c.url.startsWith('http') ? 'noopener' : undefined}>{c.label}</a></li>
         ))}
       </ul>
+      {connect.items.some((c) => c.url && c.icon) && (
+        <div class="icons">
+          {connect.items.filter((c) => c.url && c.icon).map((c) => (
+            <a href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel={c.url.startsWith('http') ? 'noopener' : undefined} aria-label={c.label} title={c.label}><Icon name={c.icon} /></a>
+          ))}
+        </div>
+      )}
     </section>
   </main>
 </Base>

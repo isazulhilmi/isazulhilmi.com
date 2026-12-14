@@ -105,3 +105,7 @@ body.paper .ui { font-family: var(--sans); }
   .toc-row .meta { display: none; }
   .toc-row .meta-sm { display: block; color: var(--label); font-size: 13px; padding-top: 2px; }
 }
+
+.icons { display: flex; gap: 16px; align-items: center; }
+.icons a { color: var(--muted); text-decoration: none; display: inline-flex; transition: color .15s; }
+.icons a:hover { color: var(--fg); }
