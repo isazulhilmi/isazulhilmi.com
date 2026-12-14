@@ -8,7 +8,7 @@ industry_id: "Perikanan"
 year: "[Year]"
 order: 5
 featured: false
-draft: false
+draft: true
 lead_en: ""
 lead_id: ""
 context_en: ""

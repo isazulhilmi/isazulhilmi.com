@@ -8,7 +8,7 @@ industry_id: "Hospitality"
 year: "[Year]"
 order: 4
 featured: false
-draft: false
+draft: true
 lead_en: ""
 lead_id: ""
 context_en: ""
