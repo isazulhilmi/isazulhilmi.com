@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import LangToggle from '../../components/LangToggle.astro';
 import L from '../../components/L.astro';
 import site from '../../data/site.json';
-import { inline, paragraphs } from '../../lib/text';
+import { inline, blocks } from '../../lib/text';
 
 export async function getStaticPaths() {
   const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
@@ -27,7 +27,7 @@ const SECTIONS = [
   ['outcome', 'Outcome &amp; lessons', 'Hasil &amp; pelajaran'],
 ] as const;
 
-const html = (s: string) => paragraphs(s).map((p) => `<p>${p}</p>`).join('');
+const html = (s: string) => blocks(s);
 const meta = (industry: string, desc: string) => [industry, desc.replace(/\.$/, ''), d.year].filter(Boolean).join(' · ');
 const sections = SECTIONS
   .map(([key, en, id]) => ({ en, id, textEn: (d as any)[`${key}_en`] as string, textId: (d as any)[`${key}_id`] as string }))
