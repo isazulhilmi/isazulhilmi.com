@@ -1,6 +1,16 @@
 {
   "items": [
-    { "name": "Eleven Terabyte", "description": "Helping companies run more effectively and efficiently.", "url": "https://eleventerabyte.com", "external": true },
-    { "name": "Vektra", "description": "Software for freight forwarders.", "url": "", "external": false }
+    {
+      "name": "Eleven Terabyte",
+      "description": "Helping companies run more effectively and efficiently.",
+      "url": "https://eleventerabyte.com",
+      "external": true
+    },
+    {
+      "name": "Vektra",
+      "description": "Software for freight forwarders.",
+      "url": "https://eleventerabyte.com/vektra.html",
+      "external": true
+    }
   ]
 }
