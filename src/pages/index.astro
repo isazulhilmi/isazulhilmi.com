@@ -9,7 +9,7 @@ import { inline, paragraphs, monthYear, byYear } from '../lib/text';
 
 const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
   .sort(byYear);
-const featured = (studies.filter((s) => s.data.featured).length ? studies.filter((s) => s.data.featured) : studies).slice(0, 3);
+const featured = (studies.filter((s) => s.data.featured).length ? studies.filter((s) => s.data.featured) : studies).slice(-3).reverse(); // home: the 3 most recent, newest first
 
 const updates = (await getCollection('updates')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const latest = updates[0];
